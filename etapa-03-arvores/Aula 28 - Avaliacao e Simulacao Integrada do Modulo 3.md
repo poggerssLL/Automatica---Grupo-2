@@ -47,29 +47,31 @@ flowchart LR
 
 Para avaliar o comportamento conjunto de todas as estruturas sem contradições entre camadas, definimos **4 cenários integrados** (executados tanto no notebook Python 3.13 quanto no Simulador Web em `doc/etapa-03-arvores.html`):
 
-1. **Cenário 1 — Turno Nominal Estável (`nominal`):**
-   - **MST & RSTP:** 7 trechos físicos (`9,9 m`), `SW-SCADA` como *Root Bridge* (`4096`), 4 enlaces *Forwarding* / 2 *Discarding*, `0` ciclos perdidos.
-   - **Huffman:** quadro `00000` codificado em `1` bit (`L = 1,2350`, redução `75,30%`).
-   - **BDT & AVL:** `OPERACAO_NORMAL`, índice AVL balanceado (`|FB| ≤ 1`).
-   - **Petri (Prévia) & BT:** rede limitada (`K_max = 3`), BT retorna `RUNNING`/`SUCCESS` no ciclo `E1..E5`.
-   - **KD-Tree, RRT & CART:** `RRT` em *standby* (`ZS-102 = 1`), `CART` classifica o ciclo como `CICLO_CONFORME`.
-
-2. **Cenário 2 — Falta de Copo em E1 (`cup_shortage` — `ZS-102 = 0`):**
+1. **Cenário 1 — Falta de Copo em E1 (`cup_shortage` — `ZS-102 = 0`):**
    - **Huffman:** símbolo `10000` (`00`, 2 bits) transmitido ao SCADA.
    - **BDT:** dispara nível 7 `ALARME_REABASTECIMENTO` (`R-04`) e pausa a estação.
    - **BT:** ramo de recuperação solicita `Pausar_e_Solicitar_MAG100` (`RUNNING`).
    - **KD-Tree + RRT `SE(2)`:** `Φ_SCADA = 0` (`HS-004 = 0`) libera o planejador; `KD-Tree` acelera o passo `NEAREST` em `R²` e `RRT` gera rota segura de `ESTOQUE_COPOS` até `MAG-100`.
    - **CART:** histórico classifica desvio como `PARADA_ABASTECIMENTO_ATRASO`.
 
-3. **Cenário 3 — Falha de Backbone 10G (`RSTP`) + Selagem Fria (`TIT-401 = 168 °C`):**
+2. **Cenário 2 — Turno Nominal Estável (`nominal`):**
+   - **MST & RSTP:** 7 trechos físicos (`9,9 m`), `SW-SCADA` como *Root Bridge* (`4096`), 4 enlaces *Forwarding* / 2 *Discarding*, `0` ciclos perdidos.
+   - **Huffman:** quadro `00000` codificado em `1` bit (`L = 1,2350`, redução `75,30%`).
+   - **BDT & AVL:** `OPERACAO_NORMAL`, índice AVL balanceado (`|FB| ≤ 1`).
+   - **Petri (Prévia) & BT:** rede limitada (`K_max = 3`), BT retorna `RUNNING`/`SUCCESS` no ciclo `E1..E5`.
+   - **KD-Tree, RRT & CART:** `RRT` em *standby* (`ZS-102 = 1`), `CART` classifica o ciclo como `CICLO_CONFORME`.
+
+3. **Cenário 3 — Emergência Global (`emergency` — `HS-004 = 1`):**
+   - **Malha Física:** corte *hardwired* imediato de `M-001`, `M-002` e `HT-401`, acionando `IL-002 = 1`.
+   - **BDT & BT:** preempção instantânea no nível 1 (`TRIP_EMERGENCIA` / `Parada_Segura`), sobrepondo qualquer estado `RUNNING` ou `Retry`.
+   - **RRT `SE(2)`:** barreira `Φ_SCADA = 1` aborta imediatamente o planejamento logístico (`ABORTO_EMERGENCIA`), impedindo aproximação à célula.
+
+4. **Cenário 4 — Falha de Backbone 10G (`RSTP`) + Selagem Fria (`TIT-401 = 168 °C`):**
    - **RSTP:** rompimento do enlace `SW-SCADA ↔ SW-PLC` (`10G`); RSTP promove a *Alternate Port* `SW-IO-IN ↔ SW-IO-PROC` em `< 1 s` (`0` ciclos perdidos no *takt* de `3,6 s`, contra `8–14` ciclos no STP 802.1D).
    - **BDT & BT:** `TIT-401 < 180 °C` aciona `HOLD_ESTAGIO_4` (`R-02`) na BDT e coloca o nó `Aquecer_HT401` da BT em estado `RUNNING` até atingir `≥ 180 °C`.
    - **KD-Tree `R³` & CART:** consulta `k-NN` no historiador `R³` recupera ciclos térmicos similares e `CART` sinaliza `RISCO_SELAGEM_FRACA`.
 
-4. **Cenário 4 — Emergência Global (`emergency` — `HS-004 = 1`):**
-   - **Malha Física:** corte *hardwired* imediato de `M-001`, `M-002` e `HT-401`, acionando `IL-002 = 1`.
-   - **BDT & BT:** preempção instantânea no nível 1 (`TRIP_EMERGENCIA` / `Parada_Segura`), sobrepondo qualquer estado `RUNNING` ou `Retry`.
-   - **RRT `SE(2)`:** barreira `Φ_SCADA = 1` aborta imediatamente o planejamento logístico (`ABORTO_EMERGENCIA`), impedindo aproximação à célula.
+
 
 ---
 
