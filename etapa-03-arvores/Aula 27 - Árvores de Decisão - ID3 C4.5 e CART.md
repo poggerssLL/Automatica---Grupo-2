@@ -13,10 +13,10 @@
 
 | Especificação Técnica | Detalhes |
 | :--- | :--- |
-| **Unidade Operacional** | Máquina Pneumática de Envasamento de Água em Copos — **Aqua Index** (Setores 000 a 500) |
-| **Domínio de Engenharia** | Automação Industrial, Telemetria SCADA, Aprendizado de Máquina Supervisionado |
-| **Algoritmos Abordados** | **ID3** (Ganho de Informação), **C4.5** (Razão de Ganho e limiares contínuos) e **CART** (Índice de Gini) |
 | **Escopo e Natureza** | Modelo conceitual e simulado de caráter acadêmico/didático (ECAA08 — Grupo 2) |
+| **Domínio de Engenharia** | Automação Industrial, Telemetria SCADA, Aprendizado de Máquina Supervisionado |
+| **Unidade Operacional** | Máquina Pneumática de Envasamento de Água em Copos — **Aqua Index** (Setores 000 a 500) |
+| **Algoritmos Abordados** | **ID3** (Ganho de Informação), **C4.5** (Razão de Ganho e limiares contínuos) e **CART** (Índice de Gini) |
 | **Código de Verificação** | [`Aula 27 - Árvores de Decisão - ID3 C4.5 e CART - code.ipynb`](Aula%2027%20-%20Árvores%20de%20Decisão%20-%20ID3%20C4.5%20e%20CART%20-%20code.ipynb) |
 
 > **Nota de Escopo Conceitual:** Em conformidade com a definição do projeto **Aqua Index**, toda a modelagem descrita neste relatório é conceitual e voltada à simulação didática (Automation Studio $\leftrightarrow$ SCADA). O sistema não corresponde a uma máquina física construída nem reivindica certificação de segurança funcional segundo a norma IEC 61511 / SIL.
@@ -31,11 +31,11 @@ Embora ambas as abordagens resultem em estruturas de decisão hierárquicas e in
 
 | Dimensão de Engenharia | BDT Contextual (Aula 21) | Árvores Induzidas: ID3 / C4.5 / CART (Aula 27) |
 | :--- | :--- | :--- |
-| **Origem das Regras** | Projeto determinístico manual de engenharia (FSM + regras `R-01`–`R-06`) | Indução automática a partir de dados históricos (`Historiador SCADA`) |
 | **Finalidade no SCADA** | Segurança operacional, proteção de atuadores e intertravamento em tempo real | Classificação de qualidade do produto e alerta de manutenção preditiva |
-| **Natureza da Decisão** | Exata e booleana ($100\%$ previsível para cada combinação de sensores) | Estatística/empírica (sujeita a generalização, ruído e erro residual) |
+| **Origem das Regras** | Projeto determinístico manual de engenharia (FSM + regras `R-01`–`R-06`) | Indução automática a partir de dados históricos (`Historiador SCADA`) |
 | **Complexidade de Inferência** | Fixa $\mathcal{O}(h) = \mathcal{O}(1)$ com altura $h = 7$ | Proporcional à profundidade induzida (`max_depth`) |
 | **Substitui Segurança?** | É a camada lógica de intertravamento | **JAMAIS** substitui intertravamento determinístico nem `HS-004` *hardwired* |
+| **Natureza da Decisão** | Exata e booleana ($100\%$ previsível para cada combinação de sensores) | Estatística/empírica (sujeita a generalização, ruído e erro residual) |
 
 > **Princípio Inegociável de Segurança Industrial:** Modelos induzidos por Aprendizado de Máquina (ID3, C4.5, CART ou qualquer outro classificador estatístico) **nunca** devem substituir a lógica determinística de intertravamento do CLP/BDT nem dispositivos físicos de parada de emergência como o botão `HS-004` (*hardwired*). O papel do ML no SCADA é **analítico e preditivo** (antecipar perda de vácuo na ventosa `PIT-301`, deriva térmica em `TIT-401` ou atrasos de indexação em `SE-001`), mantendo a camada de segurança 100% determinística.
 
