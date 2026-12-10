@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Etapa 04 do Aqua Index: simulador gráfico interativo de relações binárias, propriedades (reflexiva, simétrica, antissimétrica e transitiva), ordem parcial, diagrama de Hasse e ordem total aplicadas à envasadora.">
+  <meta name="theme-color" content="#f8f9f7">
+  <title>Etapa 04 — Relações | Aqua Index</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/vendor/daisyui-5.7.50-portal.css">
+  <link rel="stylesheet" href="css/portal.css?v=49db3d4f9485707413419b6142cb432ef0dd6c380dc90c9af98e1f5ff90bd0a4">
+  <link rel="stylesheet" href="css/etapa-04.css?v=92aca750a6c90b844a03c2ce4dda51cbe688c0dd6b350c0f4ff669b17e964874">
+  <script defer src="js/main.js"></script>
+  <script defer src="js/etapa-04-simulator.js"></script>
+</head>
+<body class="portal-ui etapa04-page">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="../index.html" aria-label="Aqua Index — página inicial">
+      <span class="brand-mark" aria-hidden="true">A<span class="brand-mark-dot">.</span></span>
+      <span class="brand-copy"><strong>AQUA INDEX</strong><small>GRUPO 2 · ECAA08</small></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+      <a href="../index.html">Visão geral</a>
+      <a href="etapa-01-logica.html">Etapa 01</a>
+      <a href="etapa-02-grafos.html">Etapa 02</a>
+      <a href="etapa-03-arvores.html">Etapa 03</a>
+      <a aria-current="page" class="active" href="etapa-04-relacoes.html">Etapa 04</a>
+      <a href="planta-envasadora.html">A envasadora</a>
+      <a href="diretrizes-github.html">GitHub &amp; Entregas</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Alternar tema" title="Alternar tema">
+        <span data-theme-icon aria-hidden="true">◐</span>
+      </button>
+      <button class="menu-button" type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false">
+        <span></span><span></span><span></span><span class="sr-only">Abrir menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="portal-main etapa04-main" id="conteudo">
+    <nav class="breadcrumbs" aria-label="Caminho de navegação">
+      <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li>Etapa 04</li>
+      </ul>
+    </nav>
+
+    <header class="e04-hero">
+      <div>
+        <p class="e04-kicker">ECAA08 · módulo 04 · relações binárias, ordens e estados</p>
+        <h1>Relações da envasadora.</h1>
+        <p class="e04-hero-lead">Modelagem interativa de fluxos entre estações, rede hidráulica, supervisório SCADA e permissões IHM — com verificação instantânea de propriedades relacionais, contraexemplos visuais no grafo e classificação em ordem parcial, diagrama de Hasse e ordem total.</p>
+        <p class="e04-hero-truth">Projeto conceitual e didático — as relações simulam precedências, trajetos e estados operacionais sem planta física construída ou validação industrial.</p>
+      </div>
+      <aside class="e04-hero-index" aria-label="Resumo da Etapa 04">
+        <strong>06</strong><span>cenários</span>
+        <strong>04</strong><span>propriedades</span>
+        <strong>02</strong><span>ordens</span>
+      </aside>
+    </header>
+
+    <!-- SIMULADOR GRÁFICO INTERATIVO DE RELAÇÕES (IMEDIATAMENTE VISÍVEL) -->
+    <section class="e04-simulator" id="simulador" data-etapa04-simulator aria-labelledby="simulador-titulo">
+      <div class="e04-sim-header">
+        <div>
+          <p class="e04-code">laboratório interativo</p>
+          <h2 id="simulador-titulo">Simulador Gráfico de Relações</h2>
+        </div>
+        <p class="e04-sim-header-note">Clique nos cartões de propriedade para destacar contraexemplos ou testemunhas diretamente no grafo.</p>
+      </div>
+
+      <!-- 1. Barra de cenários (Presets da Planta) -->
+      <div class="e04-preset-wrap">
+        <div class="e04-preset-bar" data-e04-preset-bar role="group" aria-label="Cenários da planta Aqua Index">
+          <button class="e04-preset-btn is-active" type="button" data-e04-preset="estacoes-ordem-total" aria-pressed="true">Estações · Ordem Total</button>
+          <button class="e04-preset-btn" type="button" data-e04-preset="hidraulica-ordem-parcial" aria-pressed="false">Hidráulica · Ordem Parcial</button>
+          <button class="e04-preset-btn" type="button" data-e04-preset="fluxo-direto-mesa" aria-pressed="false">Fluxo Direto · Sem Fecho</button>
+          <button class="e04-preset-btn" type="button" data-e04-preset="scada-bidirecional" aria-pressed="false">SCADA ↔ · Simétrica</button>
+          <button class="e04-preset-btn" type="button" data-e04-preset="hierarquia-ihm" aria-pressed="false">Permissões IHM · Hasse</button>
+          <button class="e04-preset-btn" type="button" data-e04-preset="vazio" aria-pressed="false">Grafo Livre</button>
+        </div>
+        <div class="e04-preset-meta">
+          <p class="e04-preset-title" data-e04-preset-title>Fluxo das Estações (Ordem Total)</p>
+          <p class="e04-preset-desc" data-e04-preset-desc>Cadeia sequencial completa da mesa giratória com reflexividade e fecho transitivo.</p>
+        </div>
+      </div>
+
+      <!-- 2. Painel de Classificação & Propriedades em Tempo Real -->
+      <div class="e04-analysis-panel" aria-live="polite">
+        <div class="e04-order-strip">
+          <div class="e04-order-main">
+            <span class="e04-order-badge" data-e04-order-badge>Ordem Total</span>
+            <p class="e04-order-summary" data-e04-order-summary>Relação reflexiva, antissimétrica, transitiva e totalmente comparável.</p>
+          </div>
+          <div class="e04-order-chips">
+            <span class="e04-status-chip" data-e04-partial-status>Ordem Parcial: —</span>
+            <span class="e04-status-chip" data-e04-total-status>Ordem Total: —</span>
+            <span class="e04-status-chip" data-e04-equiv-status>Equivalência: —</span>
+            <div class="e04-stats" data-e04-stats>|V| = 0 · |R| = 0</div>
+          </div>
+        </div>
+
+        <div class="e04-prop-grid" role="group" aria-label="Propriedades relacionais e ordens">
+          <button class="e04-prop-card" type="button" data-e04-prop="reflexive" aria-pressed="false">
+            <span class="e04-prop-head">
+              <span class="e04-prop-name">Reflexiva</span>
+              <span class="e04-prop-badge" data-e04-prop-badge="reflexive">—</span>
+            </span>
+            <span class="e04-prop-detail" data-e04-prop-detail="reflexive">∀x ∈ V, (x, x) ∈ R</span>
+          </button>
+
+          <button class="e04-prop-card" type="button" data-e04-prop="symmetric" aria-pressed="false">
+            <span class="e04-prop-head">
+              <span class="e04-prop-name">Simétrica</span>
+              <span class="e04-prop-badge" data-e04-prop-badge="symmetric">—</span>
+            </span>
+            <span class="e04-prop-detail" data-e04-prop-detail="symmetric">(x, y) ∈ R ⇒ (y, x) ∈ R</span>
+          </button>
+
+          <button class="e04-prop-card" type="button" data-e04-prop="antisymmetric" aria-pressed="false">
+            <span class="e04-prop-head">
+              <span class="e04-prop-name">Antissimétrica</span>
+              <span class="e04-prop-badge" data-e04-prop-badge="antisymmetric">—</span>
+            </span>
+            <span class="e04-prop-detail" data-e04-prop-detail="antisymmetric">(x, y) ∧ (y, x) ⇒ x = y</span>
+          </button>
+
+          <button class="e04-prop-card" type="button" data-e04-prop="transitive" aria-pressed="false">
+            <span class="e04-prop-head">
+              <span class="e04-prop-name">Transitiva</span>
+              <span class="e04-prop-badge" data-e04-prop-badge="transitive">—</span>
+            </span>
+            <span class="e04-prop-detail" data-e04-prop-detail="transitive">(x, y) ∧ (y, z) ⇒ (x, z)</span>
+          </button>
+
+          <button class="e04-prop-card" type="button" data-e04-prop="partialOrder" aria-pressed="false">
+            <span class="e04-prop-head">
+              <span class="e04-prop-name">Ordem Parcial</span>
+              <span class="e04-prop-badge" data-e04-prop-badge="partialOrder">—</span>
+            </span>
+            <span class="e04-prop-detail" data-e04-prop-detail="partialOrder">Reflexiva + Antissimétrica + Transitiva</span>
+          </button>
+
+          <button class="e04-prop-card" type="button" data-e04-prop="totalOrder" aria-pressed="false">
+            <span class="e04-prop-head">
+              <span class="e04-prop-name">Ordem Total</span>
+              <span class="e04-prop-badge" data-e04-prop-badge="totalOrder">—</span>
+            </span>
+            <span class="e04-prop-detail" data-e04-prop-detail="totalOrder">Ordem parcial sem pares incomparáveis</span>
+          </button>
+        </div>
+
+        <div class="e04-closure-bar">
+          <span class="e04-closure-label">Fechos algorítmicos rápidos</span>
+          <div class="e04-closure-actions">
+            <button class="e04-btn" type="button" data-e04-closure="reflexive">+ Fecho Reflexivo</button>
+            <button class="e04-btn" type="button" data-e04-closure="symmetric">+ Fecho Simétrico</button>
+            <button class="e04-btn" type="button" data-e04-closure="transitive">+ Fecho Transitivo (Warshall)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Bancada Gráfica (Coluna Esquerda: Palco SVG | Coluna Direita: Controles + Inspetor) -->
+      <div class="e04-workbench">
+        <div class="e04-stage-col">
+          <div class="e04-toolbar" role="toolbar" aria-label="Ferramentas do grafo">
+            <div class="e04-tool-group" role="group" aria-label="Modo de interação">
+              <button class="e04-btn is-active" type="button" data-e04-tool="select" aria-pressed="true">Selecionar / Arrastar</button>
+              <button class="e04-btn" type="button" data-e04-tool="connect" aria-pressed="false">Conectar Nós</button>
+              <button class="e04-btn" type="button" data-e04-tool="add-node" aria-pressed="false">Adicionar no Clique</button>
+            </div>
+            <div class="e04-tool-group" role="group" aria-label="Exibição e histórico">
+              <button class="e04-btn" type="button" data-e04-toggle-labels aria-pressed="true">Rótulos</button>
+              <button class="e04-btn" type="button" data-e04-toggle-hasse aria-pressed="false">Vista Hasse</button>
+              <button class="e04-btn" type="button" data-e04-autolayout>Organizar</button>
+              <button class="e04-btn" type="button" data-e04-undo>Desfazer</button>
+              <button class="e04-btn" type="button" data-e04-reset>Restaurar</button>
+            </div>
+          </div>
+
+          <div class="e04-stage-wrap" role="region" aria-label="Palco SVG do simulador de relações">
+            <svg class="e04-svg" data-e04-svg viewBox="0 0 960 560" role="img" aria-label="Simulador gráfico interativo de relações da planta Aqua Index"></svg>
+          </div>
+
+          <div class="e04-stage-footer">
+            <p class="e04-canvas-hint" data-e04-canvas-hint>Arraste qualquer vértice para reposicionar, clique em um elemento para inspecionar ou use Conectar Nós.</p>
+            <ul class="e04-legend" aria-label="Legenda gráfica">
+              <li><span class="e04-swatch" aria-hidden="true"></span>Direcionada</li>
+              <li><span class="e04-swatch e04-swatch-bidir" aria-hidden="true"></span>Bidirecional</li>
+              <li><span class="e04-swatch e04-swatch-loop" aria-hidden="true"></span>Auto-laço</li>
+              <li><span class="e04-swatch e04-swatch-warn" aria-hidden="true"></span>Contraexemplo</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="e04-controls-col" aria-label="Controles dinâmicos do grafo">
+          <!-- Formulário Adicionar Vértice -->
+          <div class="e04-card">
+            <div class="e04-card-head">
+              <h3>Adicionar Vértice</h3>
+              <span class="e04-card-tag">V</span>
+            </div>
+            <form class="e04-form" data-e04-form-node novalidate>
+              <div class="e04-field">
+                <label for="e04-catalog-select">Catálogo rápido da planta</label>
+                <select class="e04-select" id="e04-catalog-select" data-e04-catalog-select>
+                  <option value="">Selecionar elemento da envasadora…</option>
+                </select>
+              </div>
+              <div class="e04-field-row">
+                <div class="e04-field">
+                  <label for="e04-node-id">Código / Tag</label>
+                  <input class="e04-input e04-input-mono" id="e04-node-id" type="text" maxlength="16" placeholder="Ex.: E6-INS" data-e04-node-id required>
+                </div>
+                <div class="e04-field">
+                  <label for="e04-node-category">Categoria</label>
+                  <select class="e04-select" id="e04-node-category" data-e04-node-category>
+                    <option value="estacao">Estação</option>
+                    <option value="valvula">Válvula / Atuador</option>
+                    <option value="tanque">Tanque / Hidráulica</option>
+                    <option value="esteira">Esteira / Mesa</option>
+                    <option value="sensor">Sensor / Instrumento</option>
+                    <option value="estado">Estado CLP</option>
+                    <option value="perfil">Perfil IHM</option>
+                  </select>
+                </div>
+              </div>
+              <div class="e04-field">
+                <label for="e04-node-label">Rótulo descritivo</label>
+                <input class="e04-input" id="e04-node-label" type="text" maxlength="36" placeholder="Ex.: Inspeção Óptica" data-e04-node-label required>
+              </div>
+              <div class="e04-form-actions">
+                <button class="e04-btn e04-btn-primary" type="submit">Incluir Vértice</button>
+              </div>
+              <p class="e04-feedback" data-e04-node-feedback role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- Formulário Adicionar Aresta / Auto-laço -->
+          <div class="e04-card">
+            <div class="e04-card-head">
+              <h3>Adicionar Aresta / Auto-laço</h3>
+              <span class="e04-card-tag">R ⊆ V×V</span>
+            </div>
+            <form class="e04-form" data-e04-form-edge novalidate>
+              <div class="e04-field-row">
+                <div class="e04-field">
+                  <label for="e04-edge-from">Origem (u)</label>
+                  <select class="e04-select e04-input-mono" id="e04-edge-from" data-e04-edge-from></select>
+                </div>
+                <div class="e04-field">
+                  <label for="e04-edge-to">Destino (v)</label>
+                  <select class="e04-select e04-input-mono" id="e04-edge-to" data-e04-edge-to></select>
+                </div>
+              </div>
+              <div class="e04-field">
+                <label for="e04-edge-label">Rótulo do trajeto / transição (opcional)</label>
+                <input class="e04-input" id="e04-edge-label" type="text" maxlength="28" placeholder="Ex.: tubulação, sinal, precede" data-e04-edge-label>
+              </div>
+              <label class="e04-checkbox-row" for="e04-edge-bidir">
+                <input id="e04-edge-bidir" type="checkbox" data-e04-edge-bidir>
+                <span>Conexão bidirecional (adiciona u→v e v→u)</span>
+              </label>
+              <div class="e04-form-actions">
+                <button class="e04-btn e04-btn-primary" type="submit">Conectar</button>
+                <button class="e04-btn" type="button" data-e04-edge-selfloop>Auto-laço (u, u)</button>
+              </div>
+              <p class="e04-feedback" data-e04-edge-feedback role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- Inspetor de Seleção -->
+          <div class="e04-card">
+            <div class="e04-card-head">
+              <h3>Inspetor de Seleção</h3>
+              <span class="e04-card-tag">foco</span>
+            </div>
+            <div class="e04-inspector" data-e04-inspector aria-live="polite">
+              <p class="e04-inspector-meta">Nenhum vértice ou aresta selecionado. Clique sobre um elemento no grafo para ver conexões ou remover.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 4. Painéis de Representação Formal (Matriz Booleana + Pares + Log) -->
+      <div class="e04-formal-grid">
+        <div class="e04-card">
+          <div class="e04-card-head">
+            <h3>Matriz Booleana da Relação (M<sub>R</sub>)</h3>
+            <span class="e04-card-tag">interativa</span>
+          </div>
+          <p class="e04-formal-note">Clique em qualquer célula <code>(u, v)</code> para alternar a conexão entre <code>0</code> e <code>1</code>. A diagonal principal representa os auto-laços <code>(u, u)</code> da reflexividade.</p>
+          <div class="e04-matrix-scroll" data-e04-matrix></div>
+        </div>
+
+        <div class="e04-pairs-stack">
+          <div class="e04-card">
+            <div class="e04-card-head">
+              <h3>Conjunto de Pares Ordenados (R)</h3>
+              <span class="e04-card-tag">(u, v)</span>
+            </div>
+            <div class="e04-pairs-list" data-e04-pairs></div>
+          </div>
+
+          <div class="e04-card">
+            <div class="e04-card-head">
+              <h3>Diário de Alterações</h3>
+              <span class="e04-card-tag">log</span>
+            </div>
+            <ul class="e04-log" data-e04-log>
+              <li>Simulador da Etapa 04 pronto para análise relacional.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO EDITORIAL COMPLEMENTAR 1: GUIA MATEMÁTICO -->
+    <section class="e04-editorial-section" aria-labelledby="guia-matematico">
+      <div class="e04-section-head">
+        <p class="e04-code">fundamentação</p>
+        <div>
+          <h2 id="guia-matematico">Propriedades relacionais e classificação de ordens.</h2>
+          <p>Cada propriedade verificada no simulador possui leitura direta sobre o grafo direcionado e correspondência física ou lógica na envasadora pneumática Aqua Index.</p>
+        </div>
+      </div>
+
+      <div class="e04-table-wrap">
+        <table class="e04-ref-table">
+          <thead>
+            <tr>
+              <th>Propriedade / Ordem</th>
+              <th>Definição Formal</th>
+              <th>Critério no Grafo e na Matriz</th>
+              <th>Exemplo na Envasadora Aqua Index</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Reflexiva</strong></td>
+              <td><code>∀x ∈ V, (x, x) ∈ R</code></td>
+              <td>Todo vértice possui auto-laço <code>↺</code>; diagonal principal da matriz <code>M<sub>R</sub></code> toda igual a <code>1</code>.</td>
+              <td>Autodiagnóstico de estado de cada estação (<code>E1-DISP</code> a <code>E5-EJEC</code>) e permanência no próprio estado do CLP.</td>
+            </tr>
+            <tr>
+              <td><strong>Simétrica</strong></td>
+              <td><code>∀x, y ∈ V, (x, y) ∈ R ⇒ (y, x) ∈ R</code></td>
+              <td>Toda aresta entre vértices distintos aparece como par bidirecional; matriz <code>M<sub>R</sub></code> espelhada na diagonal.</td>
+              <td>Barramento supervisório <code>PLC-001 ↔ E1..E5</code>, onde comando e retorno de status trafegam nos dois sentidos.</td>
+            </tr>
+            <tr>
+              <td><strong>Antissimétrica</strong></td>
+              <td><code>(x, y) ∈ R ∧ (y, x) ∈ R ⇒ x = y</code></td>
+              <td>Nenhum par de vértices distintos possui arestas nos dois sentidos (auto-laços <code>(x, x)</code> são permitidos).</td>
+              <td>Fluxo unidirecional do processo: um copo que avança de <code>E2-ENV</code> para <code>E3-TAMP</code> não retorna pela mesa.</td>
+            </tr>
+            <tr>
+              <td><strong>Transitiva</strong></td>
+              <td><code>(x, y) ∈ R ∧ (y, z) ∈ R ⇒ (x, z) ∈ R</code></td>
+              <td>Sempre que existe caminho de 2 passos <code>x → y → z</code>, existe o atalho direto <code>x → z</code> (fecho de Warshall).</td>
+              <td>Relação de alcançabilidade hidráulica: se <code>TK-101</code> alimenta <code>P-101</code> e <code>P-101</code> alimenta <code>MAN-200</code>, então <code>TK-101</code> alcança <code>MAN-200</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Ordem Parcial (Poset)</strong></td>
+              <td>Reflexiva + Antissimétrica + Transitiva</td>
+              <td>Grafo acíclico com laços e fecho transitivo; admite simplificação visual via <strong>Diagrama de Hasse</strong> (somente arestas de cobertura).</td>
+              <td>Rede hidráulica paralela (<code>P-101</code> e <code>P-102</code> incomparáveis) e hierarquia de permissões IHM (<code>MAN-PNE</code> e <code>SUP-QUA</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Ordem Total (Cadeia)</strong></td>
+              <td>Ordem Parcial + <code>∀x, y, (x, y) ∈ R ∨ (y, x) ∈ R</code></td>
+              <td>Todos os pares de vértices são comparáveis; o Diagrama de Hasse reduz-se a uma única cadeia linear sem ramificações.</td>
+              <td>Sequência rígida das estações da mesa giratória: <code>E1-DISP ≤ E2-ENV ≤ E3-TAMP ≤ E4-SEL ≤ E5-EJEC ≤ EST-501</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO EDITORIAL COMPLEMENTAR 2: ADERÊNCIA À PLANTA -->
+    <section class="e04-editorial-section" aria-labelledby="aderencia-planta">
+      <div class="e04-section-head">
+        <p class="e04-code">aderência à planta</p>
+        <div>
+          <h2 id="aderencia-planta">Quatro recortes reais da envasadora no Módulo 4.</h2>
+          <p>Os presets pré-carregados traduzem subsistemas documentados no projeto Aqua Index diretamente em conjuntos de vértices e relações binárias testáveis.</p>
+        </div>
+      </div>
+
+      <div class="e04-plant-grid">
+        <article class="e04-plant-item">
+          <p class="e04-code">cadeia · ordem total</p>
+          <h3>Estações da Mesa</h3>
+          <p>Precedência produtiva da indexação de copos, do magazine até a saída na esteira, ilustrando cadeia linear e fecho transitivo.</p>
+          <p class="e04-plant-tags">E1-DISP · E2-ENV · E3-TAMP · E4-SEL · E5-EJEC · EST-501</p>
+        </article>
+
+        <article class="e04-plant-item">
+          <p class="e04-code">poset · ordem parcial</p>
+          <h3>Rede Hidráulica</h3>
+          <p>Abastecimento do tanque principal com duas bombas em paralelo convergindo ao manifold e bicos dosadores — <code>P-101</code> e <code>P-102</code> são incomparáveis.</p>
+          <p class="e04-plant-tags">TK-101 · P-101 ∥ P-102 · MAN-200 · DOS-201 · BIC-202</p>
+        </article>
+
+        <article class="e04-plant-item">
+          <p class="e04-code">estrela · simétrica</p>
+          <h3>Supervisório SCADA</h3>
+          <p>Comunicação bidirecional entre CLP central e estações com auto-laços de diagnóstico, demonstrando simetria sem antissimetria.</p>
+          <p class="e04-plant-tags">PLC-001 ↔ E1-DISP … E5-EJEC</p>
+        </article>
+
+        <article class="e04-plant-item">
+          <p class="e04-code">hasse · governança</p>
+          <h3>Hierarquia IHM</h3>
+          <p>Níveis de acesso operacional, manutenção pneumática, supervisão de qualidade e engenharia de automação em diagrama de Hasse.</p>
+          <p class="e04-plant-tags">OP-IHM · MAN-PNE ∥ SUP-QUA · ENG-AUT</p>
+        </article>
+      </div>
+
+      <a class="e04-doc-link" href="../etapa-04-relacoes/README.md">Consultar documentação do módulo em etapa-04-relacoes/README.md ↗</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark">A<span class="brand-mark-dot">.</span></span>
+      <div><strong>Aqua Index</strong><small>Grupo 2 · ECAA08 · UNIFEI</small></div>
+    </div>
+    <p>Estudo conceitual de envasamento de água em copos.</p>
+    <a href="https://github.com/poggerssLL/Automatica---Grupo-2" target="_blank" rel="noopener">Repositório no GitHub ↗</a>
+  </footer>
+</body>
+</html>
